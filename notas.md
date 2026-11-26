@@ -12,4 +12,24 @@ docker save -o <nombre_del_archivo>.tar <nombre_de_la_imagen>
 docker load -i <nombre_del_archivo>.tar
 ```
 
-3.
+# =============================================
+
+Lista -> []
+Tuplas -> ()
+Diccionarios -> {}
+SET -> {"id.alumno"}
+ |
+Conjunto 
+
+Tomar dos listas de Columnas
+    |
+    |--> Convertir a un set 
+    |
+    |--> Comprobar A-B  B-A
+
+Un set es una coleccion donde:
+1. No importa el orden
+2. No se permiten duplicados
+3. Son utiles para responder
+
+preguntas de pertenencia
