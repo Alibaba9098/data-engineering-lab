@@ -87,3 +87,37 @@ raw.ventas_problemas;
 
 SELECT * FROM
 raw.ventas_problemas;
+
+
+=========================================================
+
+SELECT venta_id, linea_id, cantidad, precio_unitario, descuento_pct
+FROM raw.ventas
+WHERE venta_id IN ('2002', '2006')
+ORDER BY venta_id, linea_id;
+
+BEGIN
+
+INSERT INTO raw.ventas (
+    source_row_number, estado_calidad, venta_id, linea_id,
+    fecha, cantidad, precio_unitario, descuento_pct
+)
+VALUES (1, 'APTO', '9999', '1', '2026-09-10', 2, 500.00, 0);
+
+SELECT venta_id, linea_id, cantidad
+FROM raw.ventas
+WHERE venta_id = '9999';
+
+INSERT INTO raw.ventas (
+    source_row_number, estado_calidad, venta_id, linea_id,
+    fecha, cantidad, precio_unitario, descuento_pct
+)
+VALUES (2, 'APTO', '9998', '1', 'fecha_invalida', 1, 300.00, 0);
+
+ROLLBACK
+
+SELECT venta_id, linea_id, cantidad
+FROM raw.ventas
+WHERE venta_id IN ('9999', '9998');
+
+
